@@ -1,0 +1,12 @@
+[
+  {
+    "id": 5,
+    "company_id": "sample-company-a",
+    "platform": "reddit",
+    "name": "r/SaaS",
+    "url": "https://reddit.com/r/SaaS",
+    "joined_status": "authorized",
+    "rules_notes": "No unsolicited self-promotion; answer the technical question first.",
+    "created_at": "2026-12-15T04:31:27Z"
+  }
+]

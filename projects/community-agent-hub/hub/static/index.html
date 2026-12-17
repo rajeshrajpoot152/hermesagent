@@ -1,0 +1,1696 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hermes Multi-Company Community Engagement Hub</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #131a26;
+      --panel-2: #192233;
+      --border: #263248;
+      --text: #e7edf7;
+      --muted: #93a3bc;
+      --accent: #f5b942;
+      --green: #34d399;
+      --red: #f87171;
+      --blue: #60a5fa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    header h1 { margin: 0; font-size: 18px; letter-spacing: 0.2px; }
+    header .sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+    }
+    .pill.active { color: var(--green); border-color: rgba(52, 211, 153, 0.35); }
+    .pill.paused { color: var(--accent); border-color: rgba(245, 185, 66, 0.35); }
+    .pill.warn { color: var(--accent); }
+    .pill.danger { color: var(--red); border-color: rgba(248, 113, 113, 0.35); }
+    nav {
+      display: flex;
+      gap: 8px;
+      padding: 12px 24px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    nav button {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    nav button.active {
+      background: var(--accent);
+      color: #111;
+      border-color: var(--accent);
+    }
+    main { padding: 20px 24px 48px; max-width: 1360px; margin: 0 auto; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .kpi .label { color: var(--muted); font-size: 12px; }
+    .kpi .val { font-size: 24px; font-weight: 700; margin-top: 4px; color: var(--accent); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 15px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+    input, select, textarea {
+      width: 100%;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 13px;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    .btn {
+      background: var(--accent);
+      color: #111;
+      border: 0;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn.secondary { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
+    .btn.green { background: var(--green); color: #0b1410; }
+    .btn.red { background: var(--red); color: #190b0b; }
+    .btn.sm { padding: 5px 10px; font-size: 12px; margin-top: 0; }
+    .hidden { display: none; }
+    .row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: var(--panel-2);
+      border: 1px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      display: none;
+      max-width: 420px;
+      z-index: 50;
+    }
+    .lesson-item {
+      padding: 8px 10px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+    }
+    .muted { color: var(--muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Hermes Multi-Company Community Engagement Hub</h1>
+    <div class="sub">Central Dashboard &rarr; Isolated Companies &rarr; Bound Accounts &rarr; Self-Improving Agents</div>
+  </div>
+  <div class="row-actions">
+    <span class="pill active">Strict Isolation Active</span>
+    <span class="pill">Anti-Ban Compliance Gate</span>
+    <button class="btn secondary sm" onclick="clearSamples()">Clear Sample Data</button>
+    <button class="btn secondary sm" onclick="loadAll()">Refresh</button>
+  </div>
+</header>
+
+<nav>
+  <button class="active" onclick="showTab('overview', this)">Overview &amp; Reports</button>
+  <button onclick="showTab('companies', this)">Companies, Projects &amp; Bulk</button>
+  <button onclick="showTab('knowledge', this)">Master Data (Per Project)</button>
+  <button onclick="showTab('daily', this)">Daily Posts &amp; Publisher</button>
+  <button onclick="showTab('whatsapp', this)">WhatsApp Inbox &amp; Leads</button>
+  <button onclick="showTab('accounts', this)">Accounts &amp; Communities</button>
+  <button onclick="showTab('analyze', this)">Analyze &amp; Match Discussion</button>
+  <button onclick="showTab('queue', this)">Reply Queue</button>
+  <button onclick="showTab('health', this)">Health &amp; Watchdog</button>
+</nav>
+
+<main>
+  <div class="card" style="background:var(--panel-2); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+    <div>
+      <b>One-Click Control Center</b>
+      <div class="muted">Company + Project isolated automation. Safe API publishing &amp; human-assisted copy queue.</div>
+    </div>
+    <div class="row-actions">
+      <button class="btn" onclick="oneClickRunAll()">&#9889; One-Click Run Full Daily Cycle</button>
+      <button class="btn green" onclick="oneClickPublishSafe()">&#128640; Publish All Safe API Posts</button>
+      <button class="btn secondary" onclick="oneClickSendWhatsApp()">&#128172; Send Approved WhatsApp</button>
+      <button class="btn secondary" onclick="oneClickSyncInboxes()">&#128194; Sync Inbox Folders</button>
+    </div>
+  </div>
+  <section id="kpis" class="kpis"></section>
+
+  <!-- TAB 1: OVERVIEW -->
+  <section id="tab-overview" class="tab-panel">
+    <div class="card">
+      <h2>Company-wise Agent Status &amp; Performance Reports</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Company</th>
+            <th>Agent Status</th>
+            <th>Products</th>
+            <th>Accounts</th>
+            <th>Communities</th>
+            <th>Conversations</th>
+            <th>Pending</th>
+            <th>Approved/Sent</th>
+            <th>Shared Links</th>
+            <th>Self-Lessons</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="overview-companies"></tbody>
+      </table>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h2>Platform-wise Activity</h2>
+        <div id="platform-activity" class="muted">No activity yet.</div>
+      </div>
+      <div class="card">
+        <h2>Supported Platforms &amp; Compliance Policy</h2>
+        <div style="max-height: 320px; overflow:auto;">
+          <table>
+            <thead><tr><th>Platform</th><th>Default Mode</th><th>Cap/Day</th><th>Compliance Rule</th></tr></thead>
+            <tbody id="platforms-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: COMPANIES & PRODUCTS -->
+  <section id="tab-companies" class="tab-panel hidden">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Add New Company (Isolated Knowledge Base)</h2>
+        <form onsubmit="submitCompany(event)">
+          <label>Company Name *</label>
+          <input id="c-name" required placeholder="e.g. Acme AI Tools" />
+          <label>Official Website</label>
+          <input id="c-website" placeholder="https://example.com" />
+          <label>Tagline / Core Keywords</label>
+          <input id="c-tagline" placeholder="ai writing, workflow automation, crm" />
+          <label>Company Profile &amp; Services</label>
+          <textarea id="c-profile" placeholder="Describe what this company does and who it helps..."></textarea>
+          <label>Brand Voice &amp; Style</label>
+          <input id="c-voice" value="helpful, honest, concise, practical" />
+          <label>Policies / Guardrails</label>
+          <input id="c-policies" value="Always help first; disclose affiliation when recommending our product." />
+          <label>Pricing Summary</label>
+          <input id="c-pricing" placeholder="Free tier + Pro plan details" />
+          <button class="btn" type="submit">Create Isolated Company</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Add Product / Online Tool to Company</h2>
+        <form onsubmit="submitProduct(event)">
+          <label>Select Company *</label>
+          <select id="p-company" required></select>
+          <label>Product / Tool Name *</label>
+          <input id="p-name" required placeholder="e.g. Acme Invoice Bot" />
+          <label>Category</label>
+          <input id="p-category" value="Online Tool" />
+          <label>Product URL</label>
+          <input id="p-url" placeholder="https://example.com/tool" />
+          <label>Keywords (comma-separated, used for Smart Matching) *</label>
+          <input id="p-keywords" required placeholder="invoice, billing, pdf, receipt" />
+          <label>Features &amp; Description</label>
+          <textarea id="p-desc" placeholder="Key features, benefits, supported platforms..."></textarea>
+          <label>FAQs</label>
+          <textarea id="p-faqs" placeholder="Common questions and verified answers..."></textarea>
+          <button class="btn" type="submit">Add Product to Company</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Teach a Company Agent (Stored Isolated in Company Memory)</h2>
+      <form onsubmit="submitTeach(event)">
+        <div class="grid-2">
+          <div>
+            <label>Company *</label>
+            <select id="t-company" required></select>
+          </div>
+          <div>
+            <label>Category</label>
+            <select id="t-category">
+              <option value="user_teaching">User Teaching / Rule</option>
+              <option value="brand_voice">Brand Voice Correction</option>
+              <option value="faq">Verified FAQ / Pricing Fact</option>
+            </select>
+          </div>
+        </div>
+        <label>What do you want this company's agent to learn and remember? *</label>
+        <textarea id="t-text" required placeholder="e.g. Never pitch Enterprise pricing in indie subreddits; mention our free tier first."></textarea>
+        <button class="btn" type="submit">Save Teaching to Company Memory</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>One-Click Bulk Onboard Companies, Projects &amp; Accounts (JSON)</h2>
+      <form onsubmit="submitBulkImport(event)">
+        <label>Paste JSON bundle (same format as <code>templates/companies_bundle.sample.json</code>) *</label>
+        <textarea id="bulk-json" placeholder='{"companies":[{"name":"My IT Co","website":"https://example.com","projects":[{"title":"ERP Suite","keywords":"erp,billing"}]}]}'></textarea>
+        <button class="btn" type="submit">One-Click Bulk Import</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2 style="margin:0;">Registered Companies &amp; Isolated Memory</h2>
+        <input id="c-search" oninput="renderCompaniesDetail()" placeholder="Search companies..." style="width:240px;" />
+      </div>
+      <div id="companies-detail" style="margin-top:10px;"></div>
+    </div>
+  </section>
+
+  <!-- TAB: MASTER DATA (GSC, BING, PROJECTS, OLD POSTS, WEBSITE) -->
+  <section id="tab-knowledge" class="tab-panel hidden">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2 style="margin:0;">Per-Company Master Data &amp; SEO Insights</h2>
+        <div class="row-actions">
+          <select id="k-company" onchange="refreshProjectSelect('k-company','k-project',false); loadCompanyKnowledge()" style="width:auto;"></select>
+          <select id="k-project" onchange="loadCompanyKnowledge()" style="width:auto;"></select>
+          <button class="btn secondary sm" onclick="syncWebsite()">Sync Website</button>
+        </div>
+      </div>
+      <div class="muted" style="margin-top:6px;">Paste CSV or JSON exports from Google Search Console, Bing Webmaster Tools, Past Projects, and Old Posts. Each company's data is strictly isolated.</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Import Google Search Console / Bing Console</h2>
+        <form onsubmit="submitSearchImport(event)">
+          <label>Source *</label>
+          <select id="k-search-source">
+            <option value="gsc">Google Search Console (CSV / JSON)</option>
+            <option value="bing">Bing Webmaster Console (CSV / JSON)</option>
+          </select>
+          <label>Paste CSV or JSON (Query, Impressions, Clicks, CTR, Position, Page) *</label>
+          <textarea id="k-search-raw" required placeholder="Query,Impressions,Clicks,CTR,Position,Page&#10;custom erp india,1420,12,0.85%,11.2,https://example.com/erp"></textarea>
+          <button class="btn" type="submit">Import Search Insights</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Import Projects / Case Studies</h2>
+        <form onsubmit="submitProjectsImport(event)">
+          <label>Paste CSV or JSON (title, client_domain, summary, tech_stack, outcomes, project_url, keywords) *</label>
+          <textarea id="k-projects-raw" required placeholder="title,client_domain,tech_stack,outcomes,keywords&#10;Retail ERP Rollout,Retail,Python/Postgres,Cut billing time 60%,erp,billing,retail"></textarea>
+          <button class="btn" type="submit">Import Projects</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Import Old Posts (Prevents Topic Repetition)</h2>
+        <form onsubmit="submitOldPostsImport(event)">
+          <label>Default Platform (if CSV omits platform column)</label>
+          <select id="k-old-platform"></select>
+          <label>Paste CSV or JSON (platform, title, body_summary, published_url, published_at) *</label>
+          <textarea id="k-old-raw" required placeholder="platform,title,published_url,published_at&#10;linkedin,How we cut invoice latency by 60%,https://linkedin.com/...,2026-11-02"></textarea>
+          <button class="btn" type="submit">Import Old Posts</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Daily Topic Opportunities Ranked for Selected Company</h2>
+        <div id="k-opportunities" class="muted">Select a company to inspect ranked opportunities.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB: DAILY POSTS & PUBLISHER -->
+  <section id="tab-daily" class="tab-panel hidden">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h2 style="margin:0;">Daily Content Analyzer &amp; Multi-Platform Queue</h2>
+          <div class="muted">Analyzes GSC + Bing + Projects + Website + Old Posts to build unique non-spammy drafts per platform.</div>
+        </div>
+        <div class="row-actions">
+          <select id="d-gen-company" onchange="refreshProjectSelect('d-gen-company','d-gen-project',true)" style="width:auto;"></select>
+          <select id="d-gen-project" style="width:auto;"><option value="">All Projects (Isolated)</option></select>
+          <label style="margin:0; display:flex; align-items:center; gap:6px; font-size:12px;">
+            <input type="checkbox" id="d-auto-pub" style="width:auto; margin:0;" /> Auto-Publish opted-in API accounts
+          </label>
+          <button class="btn" onclick="runDailyGenerate()">Run Daily Analysis &amp; Generate Posts</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:12px;">
+        <h2 style="margin:0;">Generated Daily Posts</h2>
+        <div class="row-actions">
+          <select id="d-filter-company" onchange="refreshProjectSelect('d-filter-company','d-filter-project',true); loadDailyPosts()" style="width:auto;"></select>
+          <select id="d-filter-project" onchange="loadDailyPosts()" style="width:auto;"><option value="">All Projects</option></select>
+          <select id="d-filter-status" onchange="loadDailyPosts()" style="width:auto;">
+            <option value="">All Statuses</option>
+            <option value="draft">Draft</option>
+            <option value="approved">Approved</option>
+            <option value="published">Published</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+      </div>
+      <div id="daily-posts-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB: WHATSAPP INBOX & IT LEADS -->
+  <section id="tab-whatsapp" class="tab-panel hidden">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Test / Simulate Inbound WhatsApp Lead</h2>
+        <form onsubmit="submitWhatsAppTest(event)">
+          <label>Company *</label>
+          <select id="wa-company" required></select>
+          <label>Customer Phone *</label>
+          <input id="wa-phone" required placeholder="+919876543210" />
+          <label>Customer Name</label>
+          <input id="wa-name" placeholder="Ravi Sharma" />
+          <label>Message *</label>
+          <textarea id="wa-text" required placeholder="Hi, we need a custom ERP and AI chatbot for our retail business."></textarea>
+          <button class="btn" type="submit">Route &amp; Draft WhatsApp Reply</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>WhatsApp Inbox &amp; Lead Triage</h2>
+        <div class="muted" style="margin-bottom:10px;">Messages route strictly to owning company/project via Meta Phone Number ID.</div>
+        <div id="wa-inbox-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB: SYSTEM HEALTH & WATCHDOG -->
+  <section id="tab-health" class="tab-panel hidden">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Watchdog: Account &amp; Token Health</h2>
+        <div id="health-summary" class="muted">Loading health...</div>
+        <div id="health-accounts" style="margin-top:10px;"></div>
+      </div>
+      <div class="card">
+        <h2>Recent Automated &amp; One-Click Runs</h2>
+        <div id="health-runs" class="muted">No runs recorded yet.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: ACCOUNTS & COMMUNITIES -->
+  <section id="tab-accounts" class="tab-panel hidden">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Connect Company Social Account (Strict Binding)</h2>
+        <form onsubmit="submitAccount(event)">
+          <label>Company *</label>
+          <select id="a-company" onchange="refreshProjectSelect('a-company','a-project',true)" required></select>
+          <label>Bind to Specific Project (optional — leave All for company-wide)</label>
+          <select id="a-project"><option value="">Company-wide (All Projects)</option></select>
+          <label>Platform *</label>
+          <select id="a-platform" required></select>
+          <label>Account Handle / Page / Bot Name *</label>
+          <input id="a-handle" required placeholder="e.g. u/company_a_official or @MyCompanyBot" />
+          <label>Compliance Mode</label>
+          <select id="a-mode">
+            <option value="manual_assist">Human-Assisted Draft + Approval (Safest)</option>
+            <option value="official_api">Official API (where supported)</option>
+          </select>
+          <label>Credential Env Var Name (never paste raw secrets here)</label>
+          <input id="a-env" placeholder="e.g. CO1_DEVTO_KEY or CO1_LINKEDIN_TOKEN" />
+          <label>Target Page / Org URN / Board ID / WA Phone Number ID (for Official API)</label>
+          <input id="a-target" placeholder="e.g. urn:li:organization:12345 or FB Page ID or Board ID" />
+          <div class="grid-2">
+            <div>
+              <label>Daily Post Cap (anti-ban limit)</label>
+              <input id="a-cap" type="number" min="1" max="10" value="1" />
+            </div>
+            <div style="display:flex; align-items:flex-end; padding-bottom:10px;">
+              <label style="margin:0; display:flex; align-items:center; gap:6px;">
+                <input type="checkbox" id="a-auto" style="width:auto; margin:0;" /> Allow Auto-Publish (Official API only)
+              </label>
+            </div>
+          </div>
+          <button class="btn" type="submit">Bind Account to Company</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Add Authorized Group / Community</h2>
+        <form onsubmit="submitCommunity(event)">
+          <label>Company *</label>
+          <select id="m-company" required></select>
+          <label>Platform *</label>
+          <select id="m-platform" required></select>
+          <label>Group / Subreddit / Server / Channel Name *</label>
+          <input id="m-name" required placeholder="e.g. r/webdev or SaaS Founders Group" />
+          <label>Community URL</label>
+          <input id="m-url" placeholder="https://..." />
+          <label>Community Rules / Notes</label>
+          <input id="m-rules" placeholder="e.g. Helpful answers only; links allowed when asked" />
+          <button class="btn" type="submit">Add Community</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Connected Accounts (Company-Bound)</h2>
+        <table>
+          <thead><tr><th>Company</th><th>Platform</th><th>Handle</th><th>Mode</th></tr></thead>
+          <tbody id="accounts-table"></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>Joined / Authorized Communities</h2>
+        <table>
+          <thead><tr><th>Company</th><th>Platform</th><th>Community</th><th>Rules</th></tr></thead>
+          <tbody id="communities-table"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: ANALYZE & MATCH -->
+  <section id="tab-analyze" class="tab-panel hidden">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Analyze Discussion &amp; Auto-Match Company/Product</h2>
+        <form onsubmit="submitAnalyze(event)">
+          <label>Platform *</label>
+          <select id="z-platform" required></select>
+          <label>Community / Group / Subreddit Name</label>
+          <input id="z-community" placeholder="e.g. r/SaaS" />
+          <label>Force Specific Company (optional — leave Auto for Smart Matching)</label>
+          <select id="z-company">
+            <option value="">Auto-Match Best Company &amp; Product</option>
+          </select>
+          <label>Thread / Post Title *</label>
+          <input id="z-title" required placeholder="e.g. Looking for a simple PDF invoice API for my SaaS" />
+          <label>Thread / User Question *</label>
+          <textarea id="z-message" required placeholder="Paste the user's question or discussion text here..."></textarea>
+          <label>Thread URL (optional — used for duplicate/spam guard)</label>
+          <input id="z-url" placeholder="https://..." />
+          <button class="btn" type="submit">Run Smart Matching &amp; Draft Reply</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Matching &amp; Compliance Result</h2>
+        <div id="analyze-result" class="muted">Submit a discussion on the left to test Smart Company &amp; Product Matching, strict account resolution, and self-improving drafting.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: APPROVAL QUEUE & HISTORY -->
+  <section id="tab-queue" class="tab-panel hidden">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <h2 style="margin:0;">Pending Approvals &amp; Engagement History</h2>
+        <div class="row-actions">
+          <select id="q-filter-company" onchange="loadEngagements()" style="width:auto;">
+            <option value="">All Companies</option>
+          </select>
+          <select id="q-filter-status" onchange="loadEngagements()" style="width:auto;">
+            <option value="">All Statuses</option>
+            <option value="pending_approval">Pending Approval</option>
+            <option value="approved">Approved</option>
+            <option value="sent">Sent</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+      </div>
+      <div id="engagements-list"></div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script>
+let STATE = { overview: null, companies: [], projects: [], platforms: [], accounts: [], communities: [], engagements: [], dailyPosts: [], waMessages: [], health: null };
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  setTimeout(() => { el.style.display = 'none'; }, 4000);
+}
+
+function showTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+  document.getElementById('tab-' + name).classList.remove('hidden');
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+async function api(url, opts) {
+  const res = await fetch(url, opts);
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
+  return data;
+}
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+
+async function loadAll() {
+  try {
+    const [ov, comps, projs, plats, accts, comms, engs, posts, wa, health] = await Promise.all([
+      api('/api/overview'),
+      api('/api/companies'),
+      api('/api/projects'),
+      api('/api/platforms'),
+      api('/api/accounts'),
+      api('/api/communities'),
+      api('/api/engagements'),
+      api('/api/posts'),
+      api('/api/whatsapp/inbox'),
+      api('/api/health/accounts')
+    ]);
+    STATE.overview = ov;
+    STATE.companies = comps.companies;
+    STATE.projects = projs.projects || [];
+    STATE.platforms = plats.platforms;
+    STATE.accounts = accts.accounts;
+    STATE.communities = comms.communities;
+    STATE.engagements = engs.engagements;
+    STATE.dailyPosts = posts.posts || [];
+    STATE.waMessages = wa.messages || [];
+    STATE.health = health;
+    renderAll();
+    await loadCompanyKnowledge();
+  } catch (e) {
+    showToast('Error loading data: ' + e.message);
+  }
+}
+
+function renderAll() {
+  const t = STATE.overview.totals;
+  const kpiItems = [
+    ['Companies', t.companies],
+    ['Active Agents', t.active_agents],
+    ['Connected Accounts', t.connected_accounts],
+    ['Communities', t.joined_communities],
+    ['Total Conversations', t.total_conversations],
+    ['Pending Replies', t.pending_replies],
+    ['WA Pending', t.whatsapp_pending ?? 0],
+    ['Draft Daily Posts', t.draft_posts ?? 0],
+    ['Published Posts', t.published_posts ?? 0],
+    ['SEO Insights', t.search_insights_count ?? 0],
+    ['Self-Lessons', t.self_improvement_lessons]
+  ];
+  document.getElementById('kpis').innerHTML = kpiItems.map(([k, v]) =>
+    `<div class="kpi"><div class="label">${esc(k)}</div><div class="val">${esc(v)}</div></div>`
+  ).join('');
+
+  document.getElementById('overview-companies').innerHTML = STATE.overview.company_reports.map(r => {
+    const c = r.company;
+    const nextStatus = c.agent_status === 'active' ? 'paused' : 'active';
+    return `<tr>
+      <td><b>${esc(c.name)}</b><div class="muted">${esc(c.website)}</div></td>
+      <td><span class="pill ${esc(c.agent_status)}">${esc(c.agent_status)}</span></td>
+      <td>${r.products_count}</td>
+      <td>${r.accounts_count}</td>
+      <td>${r.communities_count}</td>
+      <td>${r.total_conversations}</td>
+      <td>${r.pending_replies}</td>
+      <td>${r.approved_or_sent}</td>
+      <td>${r.shared_links}</td>
+      <td>${r.learnings_count}</td>
+      <td class="row-actions">
+        <button class="btn secondary sm" onclick="toggleStatus('${esc(c.id)}','${nextStatus}')">${c.agent_status === 'active' ? 'Pause' : 'Activate'}</button>
+        <button class="btn red sm" onclick="deleteCompany('${esc(c.id)}')">Delete</button>
+      </td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="11" class="muted">No companies yet.</td></tr>';
+
+  const byPlat = STATE.overview.by_platform || {};
+  const platKeys = Object.keys(byPlat);
+  document.getElementById('platform-activity').innerHTML = platKeys.length
+    ? platKeys.map(p => `<div class="lesson-item"><b>${esc(p)}</b>: ${byPlat[p]} engagement(s)</div>`).join('')
+    : '<div class="muted">Run a discussion analysis to see platform activity here.</div>';
+
+  document.getElementById('platforms-table').innerHTML = STATE.platforms.map(p =>
+    `<tr><td><b>${esc(p.name)}</b></td><td><span class="pill">${esc(p.default_mode)}</span></td><td>${esc(p.default_daily_post_cap ?? 1)}</td><td class="muted">${esc(p.compliance_note)}</td></tr>`
+  ).join('');
+
+  const compOpts = STATE.companies.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+  ['p-company','t-company','a-company','m-company','k-company','wa-company'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = compOpts || '<option value="">Create a company first</option>';
+  });
+  document.getElementById('z-company').innerHTML = '<option value="">Auto-Match Best Company & Product</option>' + compOpts;
+  document.getElementById('q-filter-company').innerHTML = '<option value="">All Companies</option>' + compOpts;
+  document.getElementById('d-gen-company').innerHTML = '<option value="">All Active Companies</option>' + compOpts;
+  document.getElementById('d-filter-company').innerHTML = '<option value="">All Companies</option>' + compOpts;
+  refreshProjectSelect('k-company','k-project',true);
+  refreshProjectSelect('d-gen-company','d-gen-project',true);
+  refreshProjectSelect('d-filter-company','d-filter-project',true);
+  refreshProjectSelect('a-company','a-project',true);
+
+  const platOpts = STATE.platforms.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
+  ['a-platform','m-platform','z-platform','k-old-platform'].forEach(id => {
+    document.getElementById(id).innerHTML = platOpts;
+  });
+
+  renderCompaniesDetail();
+
+  const compName = id => (STATE.companies.find(c => c.id === id) || {}).name || id;
+  document.getElementById('accounts-table').innerHTML = STATE.accounts.map(a =>
+    `<tr><td>${esc(compName(a.company_id))}</td><td>${esc(a.platform)}</td><td>${esc(a.account_handle)}</td><td><span class="pill">${esc(a.auth_mode)}</span></td></tr>`
+  ).join('') || '<tr><td colspan="4" class="muted">No accounts connected yet.</td></tr>';
+
+  document.getElementById('communities-table').innerHTML = STATE.communities.map(m =>
+    `<tr><td>${esc(compName(m.company_id))}</td><td>${esc(m.platform)}</td><td>${esc(m.name)}</td><td class="muted">${esc(m.rules_notes)}</td></tr>`
+  ).join('') || '<tr><td colspan="4" class="muted">No communities added yet.</td></tr>';
+
+  renderEngagements(STATE.engagements);
+  renderDailyPosts(STATE.dailyPosts);
+  renderWhatsAppInbox();
+  renderHealth();
+}
+
+function refreshProjectSelect(compSelectId, projSelectId, includeAll) {
+  const cid = (document.getElementById(compSelectId) || {}).value || '';
+  const el = document.getElementById(projSelectId);
+  if (!el) return;
+  const prev = el.value;
+  const rows = STATE.projects.filter(p => !cid || p.company_id === cid);
+  const firstOpt = includeAll ? `<option value="">${cid ? 'All Projects (Company-wide)' : 'All Projects (Isolated)'}</option>` : '';
+  el.innerHTML = firstOpt + rows.map(p => `<option value="${p.id}">${esc(p.title)}</option>`).join('');
+  if (prev && rows.some(p => String(p.id) === String(prev))) el.value = prev;
+}
+
+function renderCompaniesDetail() {
+  const q = ((document.getElementById('c-search') || {}).value || '').trim().toLowerCase();
+  const list = STATE.companies.filter(c => !q || c.name.toLowerCase().includes(q) || c.id.toLowerCase().includes(q));
+  document.getElementById('companies-detail').innerHTML = list.map(c => {
+    const projs = STATE.projects.filter(p => p.company_id === c.id);
+    return `
+      <div class="card" style="background:var(--panel-2);">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div><b>${esc(c.name)}</b> <span class="muted">(${esc(c.id)})</span></div>
+          <span class="pill ${esc(c.agent_status)}">${esc(c.agent_status)}</span>
+        </div>
+        <div class="muted" style="margin:6px 0;">Voice: ${esc(c.brand_voice)} | Policies: ${esc(c.policies)}</div>
+        <div style="margin-top:8px;"><b>Separate Projects (${projs.length}):</b> ${projs.map(p => `<span class="pill active">${esc(p.title)}</span>`).join(' ') || '<span class="muted">None</span>'}</div>
+        <div style="margin-top:8px;"><b>Products (${c.products.length}):</b> ${c.products.map(p => `<span class="pill">${esc(p.name)}</span>`).join(' ') || '<span class="muted">None</span>'}</div>
+        <div style="margin-top:10px;"><b>Recent Self-Improvement Lessons (${c.learnings.length}):</b>
+          ${(c.learnings || []).slice(0, 4).map(l => `<div class="lesson-item"><b>${esc(l.event_type)}:</b> ${esc(l.lesson)}</div>`).join('') || '<div class="muted">No lessons recorded yet.</div>'}
+        </div>
+      </div>
+    `;
+  }).join('') || '<div class="muted">No matching companies.</div>';
+}
+
+async function oneClickRunAll() {
+  try {
+    const cid = document.getElementById('d-gen-company').value || null;
+    const pid = document.getElementById('d-gen-project').value || null;
+    const autoPub = document.getElementById('d-auto-pub').checked;
+    const res = await api('/api/one-click/run-all', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ company_id: cid, project_id: pid ? parseInt(pid,10) : null, allow_auto_publish: autoPub })
+    });
+    showToast(`One-Click complete: synced ${res.inbox_sync.files_processed} file(s), generated ${res.total_created} post(s)!`);
+    await loadAll();
+  } catch (e) { showToast(e.message); }
+}
+
+async function oneClickPublishSafe() {
+  try {
+    const cid = document.getElementById('d-filter-company').value || null;
+    const pid = document.getElementById('d-filter-project').value || null;
+    const res = await api('/api/one-click/publish-safe', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ company_id: cid, project_id: pid ? parseInt(pid,10) : null })
+    });
+    showToast(`Published ${res.published_count} safe API post(s), skipped ${res.skipped_count}.`);
+    await loadAll();
+  } catch (e) { showToast(e.message); }
+}
+
+async function oneClickSendWhatsApp() {
+  try {
+    const res = await api('/api/one-click/send-whatsapp', { method: 'POST', headers: {'Content-Type':'application/json'}, body: '{}' });
+    showToast(`Sent ${res.sent_count} WhatsApp reply(s), errors: ${res.error_count}.`);
+    await loadAll();
+  } catch (e) { showToast(e.message); }
+}
+
+async function oneClickSyncInboxes() {
+  try {
+    const res = await api('/api/inbox/sync', { method: 'POST', headers: {'Content-Type':'application/json'}, body: '{}' });
+    showToast(`Processed ${res.files_processed} dropped inbox file(s)!`);
+    await loadAll();
+  } catch (e) { showToast(e.message); }
+}
+
+async function submitBulkImport(ev) {
+  ev.preventDefault();
+  try {
+    const payload = JSON.parse(document.getElementById('bulk-json').value);
+    const res = await api('/api/bulk-import', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(payload)
+    });
+    showToast(`Imported: ${res.created_companies} co, ${res.created_projects} proj, ${res.created_accounts} acct!`);
+    document.getElementById('bulk-json').value = '';
+    await loadAll();
+  } catch (e) { showToast('Bulk import error: ' + e.message); }
+}
+
+function renderWhatsAppInbox() {
+  const el = document.getElementById('wa-inbox-list');
+  if (!el) return;
+  el.innerHTML = STATE.waMessages.map(m => `
+    <div class="card" style="background:var(--panel-2);">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+        <div><b>${esc(m.company_name || m.company_id)}</b> ${m.project_title ? `<span class="pill active">${esc(m.project_title)}</span>` : ''} <span class="pill">${esc(m.lead_category)}</span></div>
+        <span class="pill ${m.status === 'replied' ? 'active' : 'warn'}">${esc(m.status)}</span>
+      </div>
+      <div class="muted" style="margin-top:4px;">From: ${esc(m.customer_name || m.from_phone)} (${esc(m.from_phone)})</div>
+      <div style="margin-top:6px;">${esc(m.message_text)}</div>
+      <textarea id="wa-reply-${m.id}" style="min-height:65px;">${esc(m.final_reply || m.draft_reply)}</textarea>
+      ${m.status === 'pending' ? `
+        <div class="row-actions" style="margin-top:6px;">
+          <button class="btn green sm" onclick="approveWA(${m.id}, true)">Approve &amp; Send Cloud API</button>
+          <button class="btn sm" onclick="approveWA(${m.id}, false)">Approve Draft</button>
+          <button class="btn red sm" onclick="ignoreWA(${m.id})">Ignore</button>
+        </div>` : ''}
+    </div>
+  `).join('') || '<div class="muted">No WhatsApp messages yet.</div>';
+}
+
+async function submitWhatsAppTest(ev) {
+  ev.preventDefault();
+  try {
+    await api('/api/webhooks/whatsapp', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        company_id: document.getElementById('wa-company').value,
+        from_phone: document.getElementById('wa-phone').value,
+        customer_name: document.getElementById('wa-name').value,
+        message_text: document.getElementById('wa-text').value,
+      })
+    });
+    document.getElementById('wa-text').value = '';
+    showToast('WhatsApp message routed & reply drafted!');
+    await loadAll();
+  } catch (e) { showToast(e.message); }
+}
+
+async function approveWA(id, sendApi) {
+  try {
+    await api(`/api/whatsapp/${id}/approve`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ edited_reply: document.getElementById('wa-reply-' + id).value, send_api: sendApi })
+    });
+    showToast(sendApi ? 'Sent via WhatsApp Cloud API!' : 'WhatsApp draft approved!');
+    await loadAll();
+  } catch (e) { showToast(e.message); }
+}
+
+async function ignoreWA(id) {
+  await api(`/api/whatsapp/${id}/ignore`, { method: 'POST', headers: {'Content-Type':'application/json'}, body: '{}' });
+  await loadAll();
+}
+
+function renderHealth() {
+  const h = STATE.health;
+  if (!h) return;
+  document.getElementById('health-summary').innerHTML = `
+    <span class="pill ${h.llm_configured ? 'active' : 'warn'}">LLM: ${h.llm_configured ? 'Ready' : 'Offline Fallback'}</span>
+    <span class="pill active">Healthy Accounts: ${h.healthy_accounts}</span>
+    <span class="pill ${h.warning_accounts > 0 ? 'warn' : 'active'}">Warnings: ${h.warning_accounts}</span>
+  `;
+  document.getElementById('health-accounts').innerHTML = (h.accounts || []).map(a => `
+    <div class="lesson-item">
+      <b>${esc(a.company_name)}</b> ${a.project_title ? `[${esc(a.project_title)}]` : ''} · ${esc(a.platform)} · ${esc(a.account_handle)}
+      <span class="pill ${a.status === 'healthy' ? 'active' : 'warn'}">${a.published_today}/${a.daily_cap} today</span>
+      ${a.issues.length ? `<div class="muted" style="color:var(--red);">${esc(a.issues.join('; '))}</div>` : ''}
+    </div>
+  `).join('') || '<div class="muted">No accounts connected yet.</div>';
+  document.getElementById('health-runs').innerHTML = (h.recent_runs || []).map(r => `
+    <div class="lesson-item">
+      <b>${esc(r.run_type)}</b> (${esc(r.scope)}) · <span class="pill active">${esc(r.status)}</span>
+      <div class="muted">${esc(r.started_at)} · Created: ${esc(r.summary?.total_created ?? 0)}, Files: ${esc(r.summary?.files_synced ?? 0)}</div>
+    </div>
+  `).join('') || '<div class="muted">No runs recorded yet.</div>';
+}
+
+async function clearSamples() {
+  if (!confirm('Remove sample companies? Your real companies will stay intact.')) return;
+  const res = await api('/api/companies/clear-samples', { method: 'POST', headers: {'Content-Type':'application/json'}, body: '{}' });
+  showToast(`Removed ${res.removed} sample company(ies).`);
+  await loadAll();
+}
+
+async function loadCompanyKnowledge() {
+  const cid = document.getElementById('k-company').value;
+  const pid = document.getElementById('k-project').value;
+  const box = document.getElementById('k-opportunities');
+  if (!cid) { box.innerHTML = 'Create a company first.'; return; }
+  try {
+    const q = pid ? `?project_id=${encodeURIComponent(pid)}` : '';
+    const k = await api(`/api/companies/${encodeURIComponent(cid)}/knowledge${q}`);
+    const opps = k.opportunities || [];
+    box.innerHTML = `
+      <div style="margin-bottom:8px;">
+        <span class="pill">Projects: ${k.projects.length}</span>
+        <span class="pill">GSC/Bing Queries: ${k.search_insights.length}</span>
+        <span class="pill">Old Posts: ${k.old_posts.length}</span>
+        <span class="pill ${k.website_snapshot ? 'active' : 'warn'}">${k.website_snapshot ? 'Website Synced' : 'Website Not Synced'}</span>
+      </div>
+      ${opps.map(o => `<div class="lesson-item"><b>${esc(o.topic)}</b><div class="muted">${esc(o.source_insight)} · Score: ${o.score}</div></div>`).join('') || '<div class="muted">Import GSC/Bing/Projects data to rank opportunities.</div>'}
+    `;
+  } catch (e) { box.innerHTML = `<div class="muted">${esc(e.message)}</div>`; }
+}
+
+async function syncWebsite() {
+  const cid = document.getElementById('k-company').value;
+  const pid = document.getElementById('k-project').value;
+  if (!cid) return;
+  try {
+    const res = await api(`/api/companies/${encodeURIComponent(cid)}/sync-website`, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ project_id: pid ? parseInt(pid,10) : null }) });
+    showToast(`Synced: ${res.website_snapshot.title || res.website_snapshot.url}`);
+    await loadCompanyKnowledge();
+  } catch (e) { showToast(e.message); }
+}
+
+async function submitSearchImport(ev) {
+  ev.preventDefault();
+  const cid = document.getElementById('k-company').value;
+  const pid = document.getElementById('k-project').value;
+  const src = document.getElementById('k-search-source').value;
+  try {
+    const res = await api(`/api/companies/${encodeURIComponent(cid)}/import/${src}`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ raw_text: document.getElementById('k-search-raw').value, project_id: pid ? parseInt(pid,10) : null })
+    });
+    document.getElementById('k-search-raw').value = '';
+    showToast(`Imported ${res.imported} ${src.toUpperCase()} rows!`);
+    await loadAll();
+  } catch (e) { showToast(e.message); }
+}
+
+async function submitProjectsImport(ev) {
+  ev.preventDefault();
+  const cid = document.getElementById('k-company').value;
+  try {
+    const res = await api(`/api/companies/${encodeURIComponent(cid)}/import/projects`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ raw_text: document.getElementById('k-projects-raw').value })
+    });
+    document.getElementById('k-projects-raw').value = '';
+    showToast(`Imported ${res.imported} projects!`);
+    await loadAll();
+  } catch (e) { showToast(e.message); }
+}
+
+async function submitOldPostsImport(ev) {
+  ev.preventDefault();
+  const cid = document.getElementById('k-company').value;
+  const pid = document.getElementById('k-project').value;
+  try {
+    const res = await api(`/api/companies/${encodeURIComponent(cid)}/import/old-posts`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        raw_text: document.getElementById('k-old-raw').value,
+        default_platform: document.getElementById('k-old-platform').value,
+        project_id: pid ? parseInt(pid,10) : null
+      })
+    });
+    document.getElementById('k-old-raw').value = '';
+    showToast(`Imported ${res.imported} old posts (dedupe active)!`);
+    await loadAll();
+  } catch (e) { showToast(e.message); }
+}
+
+async function runDailyGenerate() {
+  try {
+    const cid = document.getElementById('d-gen-company').value;
+    const pid = document.getElementById('d-gen-project').value;
+    const autoPub = document.getElementById('d-auto-pub').checked;
+    const res = await api('/api/analyze-daily', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ company_id: cid || null, project_id: pid ? parseInt(pid,10) : null, allow_auto_publish: autoPub })
+    });
+    const count = res.total_created ?? res.created_count ?? 0;
+    showToast(`Generated ${count} platform-tailored daily post(s)!`);
+    await loadAll();
+  } catch (e) { showToast(e.message); }
+}
+
+async function loadDailyPosts() {
+  const cid = document.getElementById('d-filter-company').value;
+  const pid = document.getElementById('d-filter-project').value;
+  const st = document.getElementById('d-filter-status').value;
+  const params = new URLSearchParams();
+  if (cid) params.set('company_id', cid);
+  if (pid) params.set('project_id', pid);
+  if (st) params.set('status', st);
+  const data = await api('/api/posts?' + params.toString());
+  STATE.dailyPosts = data.posts || [];
+  renderDailyPosts(STATE.dailyPosts);
+}
+
+function renderDailyPosts(rows) {
+  document.getElementById('daily-posts-list').innerHTML = rows.map(p => {
+    const canApi = p.compliance_mode === 'official_api' && p.credential_env_var;
+    return `
+      <div class="card" style="background:var(--panel-2);">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <b>#${p.id} · ${esc(p.company_name || p.company_id)}</b>
+            ${p.project_title ? `<span class="pill active">${esc(p.project_title)}</span>` : ''}
+            <span class="pill">${esc(p.platform)}</span>
+            <span class="pill ${p.compliance_mode === 'official_api' ? 'active' : 'warn'}">${esc(p.compliance_mode)}</span>
+            <span class="pill">${esc(p.scheduled_date)}</span>
+          </div>
+          <span class="pill ${p.status === 'rejected' ? 'danger' : p.status === 'published' ? 'active' : 'warn'}">${esc(p.status)}</span>
+        </div>
+        <div class="muted" style="margin-top:6px;">Insight: ${esc(p.source_insight)}</div>
+        <label>Title</label>
+        <input id="post-title-${p.id}" value="${esc(p.title)}" ${p.status === 'published' ? 'readonly' : ''} />
+        <label>Post Body</label>
+        <textarea id="post-body-${p.id}" style="min-height:110px;" ${p.status === 'published' ? 'readonly' : ''}>${esc(p.body)}</textarea>
+        <div class="muted">Hashtags: ${esc(p.hashtags)} ${p.media_prompt ? ' | Visual Prompt: ' + esc(p.media_prompt) : ''}</div>
+        ${p.external_url ? `<div class="muted">Published URL: <a href="${esc(p.external_url)}" target="_blank">${esc(p.external_url)}</a></div>` : ''}
+        ${p.status === 'draft' || p.status === 'approved' ? `
+          <div class="row-actions" style="margin-top:8px;">
+            ${canApi ? `<button class="btn green sm" onclick="approvePost(${p.id}, true, false)">Approve &amp; Publish API</button>` : ''}
+            <button class="btn sm" onclick="approvePost(${p.id}, false, false)">Approve Draft</button>
+            <button class="btn secondary sm" onclick="copyPost(${p.id})">Copy Draft</button>
+            <button class="btn secondary sm" onclick="approvePost(${p.id}, false, true)">Mark Manually Posted</button>
+            <button class="btn red sm" onclick="rejectPost(${p.id})">Reject &amp; Learn</button>
+          </div>` : ''}
+      </div>
+    `;
+  }).join('') || '<div class="muted">No daily posts generated yet. Click "Run Daily Analysis & Generate Posts" above.</div>';
+}
+
+async function copyPost(id) {
+  const title = document.getElementById('post-title-' + id).value;
+  const body = document.getElementById('post-body-' + id).value;
+  await navigator.clipboard.writeText(`${title}\n\n${body}`);
+  showToast('Copied post title & body to clipboard!');
+}
+
+async function approvePost(id, publishApi, markManual) {
+  try {
+    await api(`/api/posts/${id}/approve`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        title: document.getElementById('post-title-' + id).value,
+        body: document.getElementById('post-body-' + id).value,
+        publish: publishApi,
+        mark_published: markManual
+      })
+    });
+    showToast(publishApi ? 'Published via Official API!' : (markManual ? 'Marked as manually posted & logged to Old Posts!' : 'Draft approved!'));
+    await loadAll();
+  } catch (e) { showToast(e.message); }
+}
+
+async function rejectPost(id) {
+  const reason = prompt('Why reject this post? (Company memory will learn)', 'Topic not relevant / tone off') || '';
+  await api(`/api/posts/${id}/reject`, {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ reason })
+  });
+  showToast('Rejected & saved lesson.');
+  await loadAll();
+}
+
+async function loadEngagements() {
+  const cid = document.getElementById('q-filter-company').value;
+  const st = document.getElementById('q-filter-status').value;
+  const params = new URLSearchParams();
+  if (cid) params.set('company_id', cid);
+  if (st) params.set('status', st);
+  const data = await api('/api/engagements?' + params.toString());
+  STATE.engagements = data.engagements;
+  renderEngagements(STATE.engagements);
+  renderDailyPosts(STATE.dailyPosts);
+  renderWhatsAppInbox();
+  renderHealth();
+}
+
+function refreshProjectSelect(compSelectId, projSelectId, includeAll) {
+  const cid = (document.getElementById(compSelectId) || {}).value || '';
+  const el = document.getElementById(projSelectId);
+  if (!el) return;
+  const prev = el.value;
+  const rows = STATE.projects.filter(p => !cid || p.company_id === cid);
+  const firstOpt = includeAll ? `<option value="">${cid ? 'All Projects (Company-wide)' : 'All Projects (Isolated)'}</option>` : '';
+  el.innerHTML = firstOpt + rows.map(p => `<option value="${p.id}">${esc(p.title)}</option>`).join('');
+  if (prev && rows.some(p => String(p.id) === String(prev))) el.value = prev;
+}
+
+function renderCompaniesDetail() {
+  const q = ((document.getElementById('c-search') || {}).value || '').trim().toLowerCase();
+  const list = STATE.companies.filter(c => !q || c.name.toLowerCase().includes(q) || c.id.toLowerCase().includes(q));
+  document.getElementById('companies-detail').innerHTML = list.map(c => {
+    const projs = STATE.projects.filter(p => p.company_id === c.id);
+    return `
+      <div class="card" style="background:var(--panel-2);">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div><b>${esc(c.name)}</b> <span class="muted">(${esc(c.id)})</span></div>
+          <span class="pill ${esc(c.agent_status)}">${esc(c.agent_status)}</span>
+        </div>
+        <div class="muted" style="margin:6px 0;">Voice: ${esc(c.brand_voice)} | Policies: ${esc(c.policies)}</div>
+        <div style="margin-top:8px;"><b>Separate Projects (${projs.length}):</b> ${projs.map(p => `<span class="pill active">${esc(p.title)}</span>`).join(' ') || '<span class="muted">None</span>'}</div>
+        <div style="margin-top:8px;"><b>Products (${c.products.length}):</b> ${c.products.map(p => `<span class="pill">${esc(p.name)}</span>`).join(' ') || '<span class="muted">None</span>'}</div>
+        <div style="margin-top:10px;"><b>Recent Self-Improvement Lessons (${c.learnings.length}):</b>
+          ${(c.learnings || []).slice(0, 4).map(l => `<div class="lesson-item"><b>${esc(l.event_type)}:</b> ${esc(l.lesson)}</div>`).join('') || '<div class="muted">No lessons recorded yet.</div>'}
+        </div>
+      </div>
+    `;
+  }).join('') || '<div class="muted">No matching companies.</div>';
+}
+
+async function oneClickRunAll() {
+  try {
+    const cid = document.getElementById('d-gen-company').value || null;
+    const pid = document.getElementById('d-gen-project').value || null;
+    const autoPub = document.getElementById('d-auto-pub').checked;
+    const res = await api('/api/one-click/run-all', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ company_id: cid, project_id: pid ? parseInt(pid,10) : null, allow_auto_publish: autoPub })
+    });
+    showToast(`One-Click complete: synced ${res.inbox_sync.files_processed} file(s), generated ${res.total_created} post(s)!`);
+    await loadAll();
+  } catch (e) { showToast(e.message); }
+}
+
+async function oneClickPublishSafe() {
+  try {
+    const cid = document.getElementById('d-filter-company').value || null;
+    const pid = document.getElementById('d-filter-project').value || null;
+    const res = await api('/api/one-click/publish-safe', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ company_id: cid, project_id: pid ? parseInt(pid,10) : null })
+    });
+    showToast(`Published ${res.published_count} safe API post(s), skipped ${res.skipped_count}.`);
+    await loadAll();
+  } catch (e) { showToast(e.message); }
+}
+
+async function oneClickSendWhatsApp() {
+  try {
+    const res = await api('/api/one-click/send-whatsapp', { method: 'POST', headers: {'Content-Type':'application/json'}, body: '{}' });
+    showToast(`Sent ${res.sent_count} WhatsApp reply(s), errors: ${res.error_count}.`);
+    await loadAll();
+  } catch (e) { showToast(e.message); }
+}
+
+async function oneClickSyncInboxes() {
+  try {
+    const res = await api('/api/inbox/sync', { method: 'POST', headers: {'Content-Type':'application/json'}, body: '{}' });
+    showToast(`Processed ${res.files_processed} dropped inbox file(s)!`);
+    await loadAll();
+  } catch (e) { showToast(e.message); }
+}
+
+async function submitBulkImport(ev) {
+  ev.preventDefault();
+  try {
+    const payload = JSON.parse(document.getElementById('bulk-json').value);
+    const res = await api('/api/bulk-import', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(payload)
+    });
+    showToast(`Imported: ${res.created_companies} co, ${res.created_projects} proj, ${res.created_accounts} acct!`);
+    document.getElementById('bulk-json').value = '';
+    await loadAll();
+  } catch (e) { showToast('Bulk import error: ' + e.message); }
+}
+
+function renderWhatsAppInbox() {
+  const el = document.getElementById('wa-inbox-list');
+  if (!el) return;
+  el.innerHTML = STATE.waMessages.map(m => `
+    <div class="card" style="background:var(--panel-2);">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+        <div><b>${esc(m.company_name || m.company_id)}</b> ${m.project_title ? `<span class="pill active">${esc(m.project_title)}</span>` : ''} <span class="pill">${esc(m.lead_category)}</span></div>
+        <span class="pill ${m.status === 'replied' ? 'active' : 'warn'}">${esc(m.status)}</span>
+      </div>
+      <div class="muted" style="margin-top:4px;">From: ${esc(m.customer_name || m.from_phone)} (${esc(m.from_phone)})</div>
+      <div style="margin-top:6px;">${esc(m.message_text)}</div>
+      <textarea id="wa-reply-${m.id}" style="min-height:65px;">${esc(m.final_reply || m.draft_reply)}</textarea>
+      ${m.status === 'pending' ? `
+        <div class="row-actions" style="margin-top:6px;">
+          <button class="btn green sm" onclick="approveWA(${m.id}, true)">Approve &amp; Send Cloud API</button>
+          <button class="btn sm" onclick="approveWA(${m.id}, false)">Approve Draft</button>
+          <button class="btn red sm" onclick="ignoreWA(${m.id})">Ignore</button>
+        </div>` : ''}
+    </div>
+  `).join('') || '<div class="muted">No WhatsApp messages yet.</div>';
+}
+
+async function submitWhatsAppTest(ev) {
+  ev.preventDefault();
+  try {
+    await api('/api/webhooks/whatsapp', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        company_id: document.getElementById('wa-company').value,
+        from_phone: document.getElementById('wa-phone').value,
+        customer_name: document.getElementById('wa-name').value,
+        message_text: document.getElementById('wa-text').value,
+      })
+    });
+    document.getElementById('wa-text').value = '';
+    showToast('WhatsApp message routed & reply drafted!');
+    await loadAll();
+  } catch (e) { showToast(e.message); }
+}
+
+async function approveWA(id, sendApi) {
+  try {
+    await api(`/api/whatsapp/${id}/approve`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ edited_reply: document.getElementById('wa-reply-' + id).value, send_api: sendApi })
+    });
+    showToast(sendApi ? 'Sent via WhatsApp Cloud API!' : 'WhatsApp draft approved!');
+    await loadAll();
+  } catch (e) { showToast(e.message); }
+}
+
+async function ignoreWA(id) {
+  await api(`/api/whatsapp/${id}/ignore`, { method: 'POST', headers: {'Content-Type':'application/json'}, body: '{}' });
+  await loadAll();
+}
+
+function renderHealth() {
+  const h = STATE.health;
+  if (!h) return;
+  document.getElementById('health-summary').innerHTML = `
+    <span class="pill ${h.llm_configured ? 'active' : 'warn'}">LLM: ${h.llm_configured ? 'Ready' : 'Offline Fallback'}</span>
+    <span class="pill active">Healthy Accounts: ${h.healthy_accounts}</span>
+    <span class="pill ${h.warning_accounts > 0 ? 'warn' : 'active'}">Warnings: ${h.warning_accounts}</span>
+  `;
+  document.getElementById('health-accounts').innerHTML = (h.accounts || []).map(a => `
+    <div class="lesson-item">
+      <b>${esc(a.company_name)}</b> ${a.project_title ? `[${esc(a.project_title)}]` : ''} · ${esc(a.platform)} · ${esc(a.account_handle)}
+      <span class="pill ${a.status === 'healthy' ? 'active' : 'warn'}">${a.published_today}/${a.daily_cap} today</span>
+      ${a.issues.length ? `<div class="muted" style="color:var(--red);">${esc(a.issues.join('; '))}</div>` : ''}
+    </div>
+  `).join('') || '<div class="muted">No accounts connected yet.</div>';
+  document.getElementById('health-runs').innerHTML = (h.recent_runs || []).map(r => `
+    <div class="lesson-item">
+      <b>${esc(r.run_type)}</b> (${esc(r.scope)}) · <span class="pill active">${esc(r.status)}</span>
+      <div class="muted">${esc(r.started_at)} · Created: ${esc(r.summary?.total_created ?? 0)}, Files: ${esc(r.summary?.files_synced ?? 0)}</div>
+    </div>
+  `).join('') || '<div class="muted">No runs recorded yet.</div>';
+}
+
+async function clearSamples() {
+  if (!confirm('Remove sample companies? Your real companies will stay intact.')) return;
+  const res = await api('/api/companies/clear-samples', { method: 'POST', headers: {'Content-Type':'application/json'}, body: '{}' });
+  showToast(`Removed ${res.removed} sample company(ies).`);
+  await loadAll();
+}
+
+async function loadCompanyKnowledge() {
+  const cid = document.getElementById('k-company').value;
+  const pid = document.getElementById('k-project').value;
+  const box = document.getElementById('k-opportunities');
+  if (!cid) { box.innerHTML = 'Create a company first.'; return; }
+  try {
+    const q = pid ? `?project_id=${encodeURIComponent(pid)}` : '';
+    const k = await api(`/api/companies/${encodeURIComponent(cid)}/knowledge${q}`);
+    const opps = k.opportunities || [];
+    box.innerHTML = `
+      <div style="margin-bottom:8px;">
+        <span class="pill">Projects: ${k.projects.length}</span>
+        <span class="pill">GSC/Bing Queries: ${k.search_insights.length}</span>
+        <span class="pill">Old Posts: ${k.old_posts.length}</span>
+        <span class="pill ${k.website_snapshot ? 'active' : 'warn'}">${k.website_snapshot ? 'Website Synced' : 'Website Not Synced'}</span>
+      </div>
+      ${opps.map(o => `<div class="lesson-item"><b>${esc(o.topic)}</b><div class="muted">${esc(o.source_insight)} · Score: ${o.score}</div></div>`).join('') || '<div class="muted">Import GSC/Bing/Projects data to rank opportunities.</div>'}
+    `;
+  } catch (e) { box.innerHTML = `<div class="muted">${esc(e.message)}</div>`; }
+}
+
+async function syncWebsite() {
+  const cid = document.getElementById('k-company').value;
+  const pid = document.getElementById('k-project').value;
+  if (!cid) return;
+  try {
+    const res = await api(`/api/companies/${encodeURIComponent(cid)}/sync-website`, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ project_id: pid ? parseInt(pid,10) : null }) });
+    showToast(`Synced: ${res.website_snapshot.title || res.website_snapshot.url}`);
+    await loadCompanyKnowledge();
+  } catch (e) { showToast(e.message); }
+}
+
+async function submitSearchImport(ev) {
+  ev.preventDefault();
+  const cid = document.getElementById('k-company').value;
+  const pid = document.getElementById('k-project').value;
+  const src = document.getElementById('k-search-source').value;
+  try {
+    const res = await api(`/api/companies/${encodeURIComponent(cid)}/import/${src}`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ raw_text: document.getElementById('k-search-raw').value, project_id: pid ? parseInt(pid,10) : null })
+    });
+    document.getElementById('k-search-raw').value = '';
+    showToast(`Imported ${res.imported} ${src.toUpperCase()} rows!`);
+    await loadAll();
+  } catch (e) { showToast(e.message); }
+}
+
+async function submitProjectsImport(ev) {
+  ev.preventDefault();
+  const cid = document.getElementById('k-company').value;
+  try {
+    const res = await api(`/api/companies/${encodeURIComponent(cid)}/import/projects`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ raw_text: document.getElementById('k-projects-raw').value })
+    });
+    document.getElementById('k-projects-raw').value = '';
+    showToast(`Imported ${res.imported} projects!`);
+    await loadAll();
+  } catch (e) { showToast(e.message); }
+}
+
+async function submitOldPostsImport(ev) {
+  ev.preventDefault();
+  const cid = document.getElementById('k-company').value;
+  const pid = document.getElementById('k-project').value;
+  try {
+    const res = await api(`/api/companies/${encodeURIComponent(cid)}/import/old-posts`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        raw_text: document.getElementById('k-old-raw').value,
+        default_platform: document.getElementById('k-old-platform').value,
+        project_id: pid ? parseInt(pid,10) : null
+      })
+    });
+    document.getElementById('k-old-raw').value = '';
+    showToast(`Imported ${res.imported} old posts (dedupe active)!`);
+    await loadAll();
+  } catch (e) { showToast(e.message); }
+}
+
+async function runDailyGenerate() {
+  try {
+    const cid = document.getElementById('d-gen-company').value;
+    const pid = document.getElementById('d-gen-project').value;
+    const autoPub = document.getElementById('d-auto-pub').checked;
+    const res = await api('/api/analyze-daily', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ company_id: cid || null, project_id: pid ? parseInt(pid,10) : null, allow_auto_publish: autoPub })
+    });
+    const count = res.total_created ?? res.created_count ?? 0;
+    showToast(`Generated ${count} platform-tailored daily post(s)!`);
+    await loadAll();
+  } catch (e) { showToast(e.message); }
+}
+
+async function loadDailyPosts() {
+  const cid = document.getElementById('d-filter-company').value;
+  const pid = document.getElementById('d-filter-project').value;
+  const st = document.getElementById('d-filter-status').value;
+  const params = new URLSearchParams();
+  if (cid) params.set('company_id', cid);
+  if (pid) params.set('project_id', pid);
+  if (st) params.set('status', st);
+  const data = await api('/api/posts?' + params.toString());
+  STATE.dailyPosts = data.posts || [];
+  renderDailyPosts(STATE.dailyPosts);
+}
+
+function renderDailyPosts(rows) {
+  document.getElementById('daily-posts-list').innerHTML = rows.map(p => {
+    const canApi = p.compliance_mode === 'official_api' && p.credential_env_var;
+    return `
+      <div class="card" style="background:var(--panel-2);">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <b>#${p.id} · ${esc(p.company_name || p.company_id)}</b>
+            ${p.project_title ? `<span class="pill active">${esc(p.project_title)}</span>` : ''}
+            <span class="pill">${esc(p.platform)}</span>
+            <span class="pill ${p.compliance_mode === 'official_api' ? 'active' : 'warn'}">${esc(p.compliance_mode)}</span>
+            <span class="pill">${esc(p.scheduled_date)}</span>
+          </div>
+          <span class="pill ${p.status === 'rejected' ? 'danger' : p.status === 'published' ? 'active' : 'warn'}">${esc(p.status)}</span>
+        </div>
+        <div class="muted" style="margin-top:6px;">Insight: ${esc(p.source_insight)}</div>
+        <label>Title</label>
+        <input id="post-title-${p.id}" value="${esc(p.title)}" ${p.status === 'published' ? 'readonly' : ''} />
+        <label>Post Body</label>
+        <textarea id="post-body-${p.id}" style="min-height:110px;" ${p.status === 'published' ? 'readonly' : ''}>${esc(p.body)}</textarea>
+        <div class="muted">Hashtags: ${esc(p.hashtags)} ${p.media_prompt ? ' | Visual Prompt: ' + esc(p.media_prompt) : ''}</div>
+        ${p.external_url ? `<div class="muted">Published URL: <a href="${esc(p.external_url)}" target="_blank">${esc(p.external_url)}</a></div>` : ''}
+        ${p.status === 'draft' || p.status === 'approved' ? `
+          <div class="row-actions" style="margin-top:8px;">
+            ${canApi ? `<button class="btn green sm" onclick="approvePost(${p.id}, true, false)">Approve &amp; Publish API</button>` : ''}
+            <button class="btn sm" onclick="approvePost(${p.id}, false, false)">Approve Draft</button>
+            <button class="btn secondary sm" onclick="copyPost(${p.id})">Copy Draft</button>
+            <button class="btn secondary sm" onclick="approvePost(${p.id}, false, true)">Mark Manually Posted</button>
+            <button class="btn red sm" onclick="rejectPost(${p.id})">Reject &amp; Learn</button>
+          </div>` : ''}
+      </div>
+    `;
+  }).join('') || '<div class="muted">No daily posts generated yet. Click "Run Daily Analysis & Generate Posts" above.</div>';
+}
+
+async function copyPost(id) {
+  const title = document.getElementById('post-title-' + id).value;
+  const body = document.getElementById('post-body-' + id).value;
+  await navigator.clipboard.writeText(`${title}\n\n${body}`);
+  showToast('Copied post title & body to clipboard!');
+}
+
+async function approvePost(id, publishApi, markManual) {
+  try {
+    await api(`/api/posts/${id}/approve`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        title: document.getElementById('post-title-' + id).value,
+        body: document.getElementById('post-body-' + id).value,
+        publish: publishApi,
+        mark_published: markManual
+      })
+    });
+    showToast(publishApi ? 'Published via Official API!' : (markManual ? 'Marked as manually posted & logged to Old Posts!' : 'Draft approved!'));
+    await loadAll();
+  } catch (e) { showToast(e.message); }
+}
+
+async function rejectPost(id) {
+  const reason = prompt('Why reject this post? (Company memory will learn)', 'Topic not relevant / tone off') || '';
+  await api(`/api/posts/${id}/reject`, {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ reason })
+  });
+  showToast('Rejected & saved lesson.');
+  await loadAll();
+}
+
+function renderEngagements(rows) {
+  document.getElementById('engagements-list').innerHTML = rows.map(e => `
+    <div class="card" style="background:var(--panel-2);">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+        <div>
+          <b>#${e.id} · ${esc(e.company_name || e.company_id)}</b>
+          <span class="pill">${esc(e.platform)}</span>
+          <span class="pill">${esc(e.community_name || 'General')}</span>
+          ${e.account_handle ? `<span class="pill active">Account: ${esc(e.account_handle)}</span>` : `<span class="pill warn">No account bound</span>`}
+        </div>
+        <span class="pill ${e.status === 'rejected' ? 'danger' : e.status === 'pending_approval' ? 'warn' : 'active'}">${esc(e.status)}</span>
+      </div>
+      <div style="margin-top:8px;"><b>${esc(e.thread_title)}</b></div>
+      <div class="muted" style="margin:4px 0;">${esc(e.inbound_message)}</div>
+      <div class="muted">Match: ${esc(e.match_reason)} ${e.shared_link ? ' | Link: ' + esc(e.shared_link) : ''}</div>
+      <label>Reply Draft (edit before approving to teach this company's agent):</label>
+      <textarea id="reply-box-${e.id}" ${e.status !== 'pending_approval' ? 'readonly' : ''}>${esc(e.final_reply || e.draft_reply)}</textarea>
+      ${e.status === 'pending_approval' ? `
+        <div class="row-actions" style="margin-top:8px;">
+          <button class="btn green sm" onclick="approveEng(${e.id})">Approve &amp; Learn</button>
+          <button class="btn red sm" onclick="rejectEng(${e.id})">Reject &amp; Learn</button>
+        </div>` : ''}
+    </div>
+  `).join('') || '<div class="muted">No engagements found.</div>';
+}
+
+async function submitCompany(ev) {
+  ev.preventDefault();
+  try {
+    await api('/api/companies', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        name: document.getElementById('c-name').value,
+        website: document.getElementById('c-website').value,
+        tagline: document.getElementById('c-tagline').value,
+        profile_summary: document.getElementById('c-profile').value,
+        brand_voice: document.getElementById('c-voice').value,
+        policies: document.getElementById('c-policies').value,
+        pricing_summary: document.getElementById('c-pricing').value,
+      })
+    });
+    ev.target.reset();
+    showToast('Company created with isolated storage!');
+    await loadAll();
+  } catch (e) { showToast(e.message); }
+}
+
+async function submitProduct(ev) {
+  ev.preventDefault();
+  try {
+    const cid = document.getElementById('p-company').value;
+    await api(`/api/companies/${encodeURIComponent(cid)}/products`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        name: document.getElementById('p-name').value,
+        category: document.getElementById('p-category').value,
+        url: document.getElementById('p-url').value,
+        keywords: document.getElementById('p-keywords').value,
+        description: document.getElementById('p-desc').value,
+        faqs: document.getElementById('p-faqs').value,
+      })
+    });
+    ev.target.reset();
+    showToast('Product added!');
+    await loadAll();
+  } catch (e) { showToast(e.message); }
+}
+
+async function submitTeach(ev) {
+  ev.preventDefault();
+  try {
+    const cid = document.getElementById('t-company').value;
+    await api(`/api/companies/${encodeURIComponent(cid)}/teach`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        category: document.getElementById('t-category').value,
+        teaching: document.getElementById('t-text').value,
+      })
+    });
+    document.getElementById('t-text').value = '';
+    showToast('Saved teaching strictly to that company memory!');
+    await loadAll();
+  } catch (e) { showToast(e.message); }
+}
+
+async function submitAccount(ev) {
+  ev.preventDefault();
+  try {
+    await api('/api/accounts', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        company_id: document.getElementById('a-company').value,
+        project_id: document.getElementById('a-project').value ? parseInt(document.getElementById('a-project').value, 10) : null,
+        platform: document.getElementById('a-platform').value,
+        account_handle: document.getElementById('a-handle').value,
+        auth_mode: document.getElementById('a-mode').value,
+        credential_env_var: document.getElementById('a-env').value,
+        target_identifier: document.getElementById('a-target').value,
+        daily_post_cap: parseInt(document.getElementById('a-cap').value || '1', 10),
+        auto_publish: document.getElementById('a-auto').checked,
+      })
+    });
+    ev.target.reset();
+    showToast('Account bound to company!');
+    await loadAll();
+  } catch (e) { showToast(e.message); }
+}
+
+async function submitCommunity(ev) {
+  ev.preventDefault();
+  try {
+    await api('/api/communities', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        company_id: document.getElementById('m-company').value,
+        platform: document.getElementById('m-platform').value,
+        name: document.getElementById('m-name').value,
+        url: document.getElementById('m-url').value,
+        rules_notes: document.getElementById('m-rules').value,
+      })
+    });
+    ev.target.reset();
+    showToast('Community added!');
+    await loadAll();
+  } catch (e) { showToast(e.message); }
+}
+
+async function submitAnalyze(ev) {
+  ev.preventDefault();
+  const box = document.getElementById('analyze-result');
+  box.innerHTML = 'Analyzing discussion...';
+  try {
+    const res = await api('/api/analyze', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        platform: document.getElementById('z-platform').value,
+        community_name: document.getElementById('z-community').value,
+        company_id: document.getElementById('z-company').value || null,
+        thread_title: document.getElementById('z-title').value,
+        inbound_message: document.getElementById('z-message').value,
+        thread_url: document.getElementById('z-url').value,
+      })
+    });
+    if (!res.matched) {
+      box.innerHTML = `<div class="pill warn">No Relevant Company Match</div><p>${esc(res.reason)}</p><div class="muted">Score: ${res.relevance_score}</div>`;
+    } else {
+      const e = res.engagement;
+      box.innerHTML = `
+        <div class="pill active">Matched: ${esc(res.matched_company.name)}</div>
+        ${res.matched_product ? `<span class="pill">${esc(res.matched_product.name)}</span>` : ''}
+        <span class="pill">${res.llm_used ? 'OpenRouter LLM Draft' : 'Offline Safe Draft'}</span>
+        <p class="muted" style="margin-top:8px;">${esc(e.match_reason)}</p>
+        <p><b>Drafted Reply (Queued #${e.id} in Approval Queue):</b></p>
+        <div class="lesson-item" style="white-space:pre-wrap;">${esc(e.draft_reply)}</div>
+      `;
+    }
+    await loadAll();
+  } catch (e) {
+    box.innerHTML = `<div class="pill danger">Blocked / Error</div><p>${esc(e.message)}</p>`;
+  }
+}
+
+async function approveEng(id) {
+  try {
+    const edited = document.getElementById('reply-box-' + id).value;
+    await api(`/api/engagements/${id}/approve`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ edited_reply: edited })
+    });
+    showToast('Approved and recorded feedback for self-improvement!');
+    await loadAll();
+  } catch (e) { showToast(e.message); }
+}
+
+async function rejectEng(id) {
+  const reason = prompt('Reason for rejection (agent will learn from this):', 'Too promotional or off-topic') || '';
+  try {
+    await api(`/api/engagements/${id}/reject`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ reason })
+    });
+    showToast('Rejected and lesson saved!');
+    await loadAll();
+  } catch (e) { showToast(e.message); }
+}
+
+async function toggleStatus(cid, nextStatus) {
+  await api(`/api/companies/${encodeURIComponent(cid)}/status`, {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ status: nextStatus })
+  });
+  await loadAll();
+}
+
+async function deleteCompany(cid) {
+  if (!confirm(`Delete company '${cid}' and its engagements?`)) return;
+  await api(`/api/companies/${encodeURIComponent(cid)}`, { method: 'DELETE' });
+  showToast('Company deleted.');
+  await loadAll();
+}
+
+loadAll();
+</script>
+</body>
+</html>

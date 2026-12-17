@@ -1,0 +1,11 @@
+{
+  "name": "community-hub",
+  "label": "Community Hub",
+  "description": "Multi-Company & Multi-Platform AI Community Engagement Hub",
+  "version": "1.0.0",
+  "icon": "Users",
+  "tab": {
+    "hidden": true
+  },
+  "api": "plugin_api.py"
+}

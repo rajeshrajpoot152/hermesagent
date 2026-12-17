@@ -1,0 +1,28 @@
+# Ignore upstream Hermes checkout, models, and all runtime/secret directories
+app/
+data/
+models/
+
+# Never commit secrets, databases, logs, caches, or runtime state anywhere
+.env
+.env.*
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.log
+*.pid
+*.lock
+*.ppk
+*.pem
+__pycache__/
+*.py[cod]
+node_modules/
+.pytest_cache/
+projects/community-agent-hub/data/
+projects/community-agent-hub/companies/*/
+!projects/community-agent-hub/companies/sample-company-a/
+!projects/community-agent-hub/companies/sample-company-b/
+projects/community-agent-hub/companies/*/inbox/processed/
+projects/community-agent-hub/companies/*/memory/conversations.jsonl
+projects/community-agent-hub/companies/*/posts.jsonl

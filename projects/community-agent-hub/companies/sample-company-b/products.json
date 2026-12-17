@@ -1,0 +1,14 @@
+[
+  {
+    "id": 6,
+    "company_id": "sample-company-b",
+    "name": "RankPulse Studio",
+    "category": "SaaS Platform",
+    "url": "https://example-growth.invalid/rankpulse",
+    "description": "Keyword clustering, YouTube title/tag optimization, and content gap analyzer.",
+    "features": "YouTube keyword checker, SERP gap audit, multilingual keyword suggestions",
+    "keywords": "seo, keyword research, youtube seo, video tags, search ranking, content audit",
+    "faqs": "Works for YouTube, blogs, and local SEO.",
+    "created_at": "2026-12-15T04:31:27Z"
+  }
+]

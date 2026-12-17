@@ -1,0 +1,2 @@
+platform,title,body_summary,published_url,published_at
+linkedin,How we cut GST invoice latency by 60%,Case study on Postgres indexing and async PDF workers,https://linkedin.com/posts/example,2026-11-15

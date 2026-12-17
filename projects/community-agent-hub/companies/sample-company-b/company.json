@@ -1,0 +1,14 @@
+{
+  "id": "sample-company-b",
+  "name": "Sample Company B (SEO & Content)",
+  "website": "https://example-growth.invalid",
+  "tagline": "seo audit, keyword research, youtube title optimizer",
+  "profile_summary": "Creator and marketing tools for YouTube SEO, keyword clustering, and content audits.",
+  "brand_voice": "friendly, practical, creator-first, data-backed",
+  "policies": "Share actionable tips before mentioning tools; only use Company B accounts.",
+  "pricing_summary": "Free audit tool; Team plan $29/mo.",
+  "agent_status": "active",
+  "is_sample": 1,
+  "created_at": "2026-12-15T04:31:27Z",
+  "updated_at": "2026-12-15T04:31:27Z"
+}

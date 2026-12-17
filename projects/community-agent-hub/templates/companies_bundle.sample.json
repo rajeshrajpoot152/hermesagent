@@ -1,0 +1,65 @@
+{
+  "companies": [
+    {
+      "company_id": "my-it-company",
+      "name": "My Virtual IT Solutions",
+      "website": "https://example-it.invalid",
+      "tagline": "custom erp, ai automation, web & mobile development",
+      "profile_summary": "Virtual IT company building SaaS, ERP, and AI workflow automation.",
+      "brand_voice": "practical, transparent, engineering-led",
+      "policies": "Value first; never spam; keep each project isolated.",
+      "projects": [
+        {
+          "title": "Retail ERP Suite",
+          "client_domain": "Retail",
+          "summary": "Multi-branch GST billing and inventory automation platform.",
+          "tech_stack": "Python, FastAPI, PostgreSQL",
+          "outcomes": "Reduced billing latency by 60%",
+          "project_url": "https://example-it.invalid/erp",
+          "keywords": "retail erp, gst billing software, inventory automation"
+        },
+        {
+          "title": "AI Support Receptionist",
+          "client_domain": "SaaS",
+          "summary": "WhatsApp and web lead qualification assistant.",
+          "tech_stack": "Python, OpenRouter, WhatsApp Cloud API",
+          "outcomes": "3x faster lead response time",
+          "project_url": "https://example-it.invalid/ai-receptionist",
+          "keywords": "ai chatbot, whatsapp automation, lead qualification"
+        }
+      ],
+      "accounts": [
+        {
+          "platform": "linkedin",
+          "account_handle": "My Virtual IT Solutions",
+          "auth_mode": "official_api",
+          "credential_env_var": "CO1_LINKEDIN_TOKEN",
+          "target_identifier": "urn:li:organization:123456",
+          "daily_post_cap": 1,
+          "auto_publish": false
+        },
+        {
+          "platform": "dev_to",
+          "account_handle": "@my_it_dev",
+          "auth_mode": "official_api",
+          "credential_env_var": "CO1_DEVTO_KEY",
+          "daily_post_cap": 1,
+          "auto_publish": false
+        },
+        {
+          "platform": "quora",
+          "account_handle": "My IT Engineering",
+          "auth_mode": "manual_assist"
+        },
+        {
+          "platform": "whatsapp",
+          "account_handle": "+919999900001",
+          "auth_mode": "official_api",
+          "credential_env_var": "CO1_WA_TOKEN",
+          "target_identifier": "YOUR_PHONE_NUMBER_ID",
+          "auto_reply": false
+        }
+      ]
+    }
+  ]
+}

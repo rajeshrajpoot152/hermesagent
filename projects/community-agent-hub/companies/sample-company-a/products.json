@@ -1,0 +1,14 @@
+[
+  {
+    "id": 5,
+    "company_id": "sample-company-a",
+    "name": "InvoiceFlow API",
+    "category": "Online Tool",
+    "url": "https://example-devtools.invalid/invoiceflow",
+    "description": "Automated PDF invoice generation and tax-compliant receipt API for SaaS apps.",
+    "features": "REST API, webhook triggers, multi-currency GST/VAT templates, instant PDF export",
+    "keywords": "invoice, pdf invoice, billing api, receipt generator, gst invoice, stripe invoice",
+    "faqs": "Supports Node, Python, and webhooks. Free tier includes 200 PDFs/month.",
+    "created_at": "2026-12-15T04:31:27Z"
+  }
+]
