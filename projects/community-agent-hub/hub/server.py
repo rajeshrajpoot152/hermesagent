@@ -403,6 +403,16 @@ def make_handler(app: HubApplication):
     return Handler
 
 
+def _resolve_default_hermes_home() -> Path:
+    env_home = os.environ.get("HERMES_HOME", "").strip()
+    if env_home:
+        return Path(env_home)
+    candidate = Path(__file__).resolve().parents[3] / "data"
+    if candidate.is_dir():
+        return candidate
+    return Path(r"D:\hermesagent\data")
+
+
 def create_server(
     host: str = "127.0.0.1",
     port: int = 8787,
@@ -410,7 +420,7 @@ def create_server(
     hermes_home: Optional[Path] = None,
 ) -> ThreadingHTTPServer:
     resolved_root = Path(root_dir or Path(__file__).resolve().parent.parent)
-    resolved_home = Path(hermes_home or os.environ.get("HERMES_HOME", r"D:\hermesagent\data"))
+    resolved_home = Path(hermes_home or _resolve_default_hermes_home())
     app = HubApplication(resolved_root, resolved_home)
     return ThreadingHTTPServer((host, port), make_handler(app))
 
@@ -420,7 +430,7 @@ def main() -> None:
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8787)
     parser.add_argument("--root", default=str(Path(__file__).resolve().parent.parent))
-    parser.add_argument("--hermes-home", default=os.environ.get("HERMES_HOME", r"D:\hermesagent\data"))
+    parser.add_argument("--hermes-home", default=str(_resolve_default_hermes_home()))
     args = parser.parse_args()
 
     srv = create_server(args.host, args.port, Path(args.root), Path(args.hermes_home))

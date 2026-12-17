@@ -4,11 +4,14 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$Root = "D:\hermesagent\projects\community-agent-hub"
-$Py = "D:\hermesagent\data\tools\python-3.14.9+20261021-win32-x64\python.exe"
+$Root = Split-Path $PSScriptRoot -Parent
+$RepoRoot = Split-Path (Split-Path $Root -Parent) -Parent
+$HermesHome = if ($env:HERMES_HOME) { $env:HERMES_HOME } else { Join-Path $RepoRoot "data" }
+$BundledPy = Get-ChildItem -Path (Join-Path $HermesHome "tools") -Filter "python.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName
+$Py = if ($BundledPy) { $BundledPy } else { (Get-Command python -ErrorAction Stop).Source }
 $TaskName = "HermesCommunityHubDaily"
 
-$ArgsList = "-m hub.daily_digest --root `"$Root`" --hermes-home `"D:\hermesagent\data`""
+$ArgsList = "-m hub.daily_digest --root `"$Root`" --hermes-home `"$HermesHome`""
 if ($AutoPublish) {
   $ArgsList += " --auto-publish"
 }

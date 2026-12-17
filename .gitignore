@@ -1,5 +1,4 @@
-# Ignore upstream Hermes checkout, models, and all runtime/secret directories
-app/
+# Ignore runtime/secret directories and model weights
 data/
 models/
 

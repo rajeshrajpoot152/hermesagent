@@ -13,7 +13,18 @@ from typing import Any, Dict, Optional
 from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import PlainTextResponse
 
-HUB_ROOT = Path(r"D:\hermesagent\projects\community-agent-hub")
+def _resolve_hub_root() -> Path:
+    env_root = os.environ.get("COMMUNITY_HUB_ROOT", "").strip()
+    if env_root:
+        return Path(env_root)
+    # <repo>/data/plugins/community-hub/dashboard/plugin_api.py -> <repo>/projects/community-agent-hub
+    candidate = Path(__file__).resolve().parents[4] / "projects" / "community-agent-hub"
+    if candidate.is_dir():
+        return candidate
+    return Path(r"D:\hermesagent\projects\community-agent-hub")
+
+
+HUB_ROOT = _resolve_hub_root()
 if str(HUB_ROOT) not in sys.path:
     sys.path.insert(0, str(HUB_ROOT))
 
@@ -49,7 +60,11 @@ def _store() -> HubStore:
 
 
 def _hermes_home() -> Path:
-    return Path(os.environ.get("HERMES_HOME", r"D:\hermesagent\data"))
+    env_home = os.environ.get("HERMES_HOME", "").strip()
+    if env_home:
+        return Path(env_home)
+    # <hermes_home>/plugins/community-hub/dashboard/plugin_api.py -> <hermes_home>
+    return Path(__file__).resolve().parents[3]
 
 
 @router.get("/health")

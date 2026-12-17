@@ -1,2 +1,2 @@
 @echo off
-powershell -NoProfile -ExecutionPolicy Bypass -File "D:\hermesagent\projects\community-agent-hub\start_hub.ps1"
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0start_hub.ps1"
